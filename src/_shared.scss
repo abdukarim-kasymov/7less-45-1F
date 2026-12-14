@@ -1,0 +1,43 @@
+@mixin focus-ring {
+    outline: 3px solid var(--web-red);
+    outline-offset: 4px;
+}
+
+@mixin eyebrow {
+    color: var(--web-red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    line-height: 1.5;
+}
+
+@mixin heading {
+    margin: 8px 0 24px;
+    font-family: var(--web-display);
+    font-size: clamp(54px, 5.15vw, 75px);
+    font-weight: 700;
+    letter-spacing: -.035em;
+    line-height: .99;
+    color: var(--web-ink);
+    span { color: var(--web-red); }
+}
+
+@mixin button-base {
+    display: flex;
+    width: 100%;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border: 1px solid transparent;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+    &:focus-visible { @include focus-ring; }
+    &:active:not(:disabled) { transform: translateY(2px); }
+    &:disabled { opacity: .62; cursor: not-allowed; }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
+}

@@ -1,0 +1,86 @@
+@use "./shared" as s;
+.form { width: 100%; min-width: 0; }
+.eyebrow { @include s.eyebrow; }
+.title { @include s.heading; margin-bottom: 14px; }
+.intro { font-size: 14px; color: var(--web-muted); max-width: 350px; margin: 0 0 27px; }
+.field {
+    margin-bottom: 19px;
+    label { display: block; color: var(--web-ink); font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+}
+.inputWrap {
+    min-height: 55px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    border: 1px solid #a7a09b;
+    background: #fdf9f2;
+    padding: 0 14px;
+    color: #6a6570;
+    transition: border-color 160ms, box-shadow 160ms;
+    > svg { color: var(--web-red); flex-shrink: 0; }
+    &:focus-within { border-color: var(--web-red); box-shadow: 0 0 0 2px var(--web-red); }
+    input {
+        width: 100%;
+        min-width: 0;
+        border: none;
+        background: transparent;
+        outline: none;
+        color: var(--web-ink);
+        font: inherit;
+        font-size: 16px;
+        padding: 15px 0;
+        &::placeholder { color: #777279; opacity: 1; }
+        &:disabled { opacity: .65; }
+    }
+}
+.passwordToggle {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 42px;
+    flex: 0 0 34px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--web-muted);
+    cursor: pointer;
+    &:hover { color: var(--web-red); }
+    &:focus-visible { @include s.focus-ring; outline-offset: 0; }
+    &:disabled { opacity: .5; cursor: not-allowed; }
+}
+.submit {
+    @include s.button-base;
+    color: #fff;
+    background: var(--web-red);
+    justify-content: space-between;
+    min-height: 56px;
+    margin-top: 26px;
+    box-shadow: 4px 4px var(--web-ink);
+    &:hover:not(:disabled) { background: #93162c; }
+    &:active:not(:disabled) { box-shadow: 2px 2px var(--web-ink); }
+}
+.error {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: #a01b32;
+    background: #f3e4dd;
+    padding: 12px;
+    border-left: 3px solid var(--web-red);
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    svg { flex-shrink: 0; }
+}
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ffffff77;
+    border-top-color: white;
+    animation: spin .8s linear infinite;
+    border-radius: 50%;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 820px) { .title { font-size: 58px; } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } .inputWrap { transition: none; } }
